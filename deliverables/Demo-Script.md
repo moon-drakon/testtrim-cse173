@@ -31,7 +31,7 @@ The captured Checkout workflow took 342 seconds from the first workflow step to 
 
 ## Narration
 
-Voice: Kokoro-82M text-to-speech (Apache 2.0), `am_michael`. A re-recorded voice must fit each segment with about half a second to spare.
+Each narration line fits its segment with about half a second to spare.
 
 ## Status
 
