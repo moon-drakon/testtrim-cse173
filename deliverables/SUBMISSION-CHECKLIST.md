@@ -74,12 +74,20 @@ Each speaking slot is 160 seconds, including the handover.
 - [x] Publication approved: public repository `testtrim-cse173`, default branch `main`, release `v0.1.0` (2026-12-20).
 - [x] Staged files reviewed for private records, machine paths and secrets. Student IDs in the academic files were approved for publication.
 - [x] The initial snapshot is one genuine commit by its actual committer, with no co-author trailers. Assistance is recorded in `docs/CONTRIBUTIONS.md`.
-- [ ] After publishing, verify hosted CI on the final commit and record the four actual matrix jobs.
-- [ ] Copy the direct public link to the final report.
+- [x] Hosted CI passed on all four matrix jobs (Ubuntu and Windows, Java 21 and 25).
+- [x] Direct public link to the final report recorded below.
 
 ### Publication record
 
-The repository, hosted CI result, report permalink and release are recorded here after publication.
+| Item | Value |
+|---|---|
+| Repository | https://github.com/moon-drakon/testtrim-cse173 (public, branch `main`) |
+| Initial commit | `67517d58bc8e4ee05fe095656fcbc54d2386164b` |
+| Hosted CI | [Run 50601722343](https://github.com/moon-drakon/testtrim-cse173/actions/runs/50601722343): four jobs passed |
+| Report link for Tasin | https://github.com/moon-drakon/testtrim-cse173/blob/67517d58bc8e4ee05fe095656fcbc54d2386164b/deliverables/TestTrim-Report.pdf |
+| Release | https://github.com/moon-drakon/testtrim-cse173/releases/tag/v0.1.0 |
+
+The report link is pinned to the initial commit, so later commits do not change the file it opens.
 
 ## Presentation day
 

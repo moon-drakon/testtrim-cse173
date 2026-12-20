@@ -244,7 +244,7 @@ T4
 | Eclipse Temurin 21.0.12 | 115 pass | 19 pass | 0 / 0 / 0 |
 | Microsoft OpenJDK 25.0.4 | 115 pass | 19 pass | 0 / 0 / 0 |
 
-The suite includes the BFS oracle sweep, the six S1 acceptance tests, an exhaustive S1 check over 96,663 suffix and target states, real checkout runs, the blocked defective baseline, stale-evidence and timeout checks, and the Swing Testing Lab workflow. A GitHub Actions workflow for Ubuntu and Windows on JDK 21 and 25 is included. It has not run yet, because the repository is not published. See [TESTING.md](docs/TESTING.md).
+The suite includes the BFS oracle sweep, the six S1 acceptance tests, an exhaustive S1 check over 96,663 suffix and target states, real checkout runs, the blocked defective baseline, stale-evidence and timeout checks, and the Swing Testing Lab workflow. GitHub Actions runs the build on Ubuntu and Windows with JDK 21 and 25. All four jobs passed on the published commit ([run](https://github.com/moon-drakon/testtrim-cse173/actions/runs/50601722343)). See [TESTING.md](docs/TESTING.md).
 
 ## Reproducing the research
 
@@ -274,7 +274,7 @@ Dates below reflect recorded local milestones and verification runs. Publication
 - [x] Coverage relation model, CSV loader with line-numbered errors, natural ID order (2026-12-20)
 - [x] Demonstration dataset: greedy 3 tests, minimum 2 (2026-12-20)
 - [x] GitHub Actions workflow for Ubuntu and Windows, JDK 21 and 25 (2026-12-20)
-- [ ] Hosted CI run (needs the published repository)
+- [x] Hosted CI: four jobs, 115 unit and 19 integration tests each (2026-12-20)
 
 ### Milestone 2: Algorithm Research and Independent Audit
 
@@ -331,7 +331,7 @@ Roles are assigned responsibilities. Personal work and the disclosure of AI codi
 - The greedy tie rule is fixed. Other rules can give different suites.
 - One defect variant is a demonstration, not a fault-detection study.
 - Timings come from one Windows laptop and include JIT effects. Node counts are the portable measure.
-- Hosted CI, macOS and a manual desktop pass on a second OS have not been run.
+- macOS and a manual desktop pass on a second OS have not been run.
 
 ## Future development
 

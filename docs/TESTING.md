@@ -48,7 +48,7 @@ The S1 enhanced comparison was still open at this checkpoint. See [Lower-bound c
 
 The final source snapshot passed `.\mvnw.cmd -B clean verify` on Windows with Microsoft OpenJDK 25.0.4 in 6 min 18 s. Surefire discovered 107 tests: 101 passed and the six S1 tests stayed disabled. All 19 Failsafe tests passed, including both real Swing workflows, with zero integration failures, errors or skips. The final workspace build on Temurin 21.0.12 also discovered 107 unit tests and recorded 101 passes and six skips. Its earlier Phase 4 clean run passed the same 19 integration tests, before the last two validation regressions were added.
 
-The six-shape CLI study reproduced 2,203,648 matrices and the recorded counts below. The three BFS comparison shapes still contribute 102,400 matrix checks. The Windows Git Bash wrapper command and both CI smoke commands were checked locally. The GitHub Actions matrix remains configured for Ubuntu/Windows and JDK 21/25, with no hosted run established.
+The six-shape CLI study reproduced 2,203,648 matrices and the recorded counts below. The three BFS comparison shapes still contribute 102,400 matrix checks. The Windows Git Bash wrapper command and both CI smoke commands were checked locally. The hosted GitHub Actions matrix (Ubuntu and Windows, JDK 21 and 25) passed 115 unit and 19 integration tests in each job ([run](https://github.com/moon-drakon/testtrim-cse173/actions/runs/50601722343)).
 
 ### Reproduce the checkout evidence
 

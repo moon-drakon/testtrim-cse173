@@ -4,7 +4,20 @@ North South University · CSE173 Discrete Mathematics · Section 04 · Group 02
 
 ## Release verdict
 
-The technical release candidate passed the local verification gates on 2026-12-20. Hosted CI, manual native dialog and cross-OS desktop checks, member sign-off, the timed rehearsal and the final video remain open.
+The technical release candidate passed the local verification gates on 2026-12-20. Hosted CI passed on the published initial commit. Manual native dialog and cross-OS desktop checks, member sign-off and the timed rehearsal remain open.
+
+## Hosted CI
+
+[CI run 50601722343](https://github.com/moon-drakon/testtrim-cse173/actions/runs/50601722343) on commit `67517d5`, 2026-12-20:
+
+| Job | Unit tests | Integration tests | Result |
+|---|---|---|---|
+| ubuntu-latest, Java 21 | 115 | 19 | Pass |
+| ubuntu-latest, Java 25 | 115 | 19 | Pass |
+| windows-latest, Java 21 | 115 | 19 | Pass |
+| windows-latest, Java 25 | 115 | 19 | Pass |
+
+Every job reported zero failures, errors and skips.
 
 ## Clean verification
 
@@ -15,7 +28,7 @@ Both fresh source copies used Maven Wrapper 3.3.4 with Maven 3.9.11, a cached de
 | Eclipse Temurin 21.0.12 | 115 | 19 | 0 / 0 / 0 | BUILD SUCCESS, 7 min 56 s |
 | Microsoft OpenJDK 25.0.4 | 115 | 19 | 0 / 0 / 0 | BUILD SUCCESS, 8 min 31 s |
 
-All six original S1 acceptance tests ran and passed on both JDKs. The integration counts include the healthy checkout, the blocked defective checkout, identity and stale-evidence checks, child-process cancellation, and the Swing checkout and CSV-export workflow. Both local CLI smoke commands exited zero on both packaged builds. Hosted CI is configured for Ubuntu and Windows on Java 21 and 25.
+All six original S1 acceptance tests ran and passed on both JDKs. The integration counts include the healthy checkout, the blocked defective checkout, identity and stale-evidence checks, child-process cancellation, and the Swing checkout and CSV-export workflow. Both local CLI smoke commands exited zero on both packaged builds. Hosted CI on Ubuntu and Windows with Java 21 and 25 gave the same counts.
 
 ## Submission audit recheck
 
@@ -91,7 +104,7 @@ The Windows probe used a real Swing window at forced JVM scales 1.0, 1.5 and 2.0
 
 The integration workflow exercised the Testing Lab export button, wrote the measured model through `CsvWriter`, and reloaded identical test IDs, block IDs and incidence sets with `CsvLoader`. Two CLI collections compiled with Temurin 21.0.12 produced byte-identical CSVs. Same-toolchain repetition also passed as an integration test on both JDKs.
 
-The repository keeps the MIT licence and phase history. Generated builds, JaCoCo execution data, JVM diagnostics and personal working files are excluded from the release file list. A text and academic-file metadata scan found no common credential patterns or hard-coded user home paths. The intentionally supplied team identifiers are retained. No Git history or hosted CI result was created.
+The repository keeps the MIT licence and phase history. Generated builds, JaCoCo execution data, JVM diagnostics and personal working files are excluded from the release file list. A text and academic-file metadata scan found no common credential patterns or hard-coded user home paths. The intentionally supplied team identifiers are retained. The public repository starts from one initial commit. No earlier history was created.
 
 ### Actual application captures
 
@@ -107,6 +120,6 @@ The 15 refreshed screenshots use the packaged Windows application with a real JU
 
 - Coverage retention is a comparison of measured source-line identities on the same checkout build. The full application can still have uncovered code. Equal line sets give no guarantee of branch coverage, assertions or fault detection.
 - Up to 18 test rows and 60 requirements or measured blocks. The exact search remains exponential. Only the bundled checkout and its boundary-defect variant are supported in the Testing Lab.
-- Shared Maven cache, Windows execution and local smoke tests establish the evidence below. Hosted GitHub Actions, a new Linux/Mac desktop run, and publication require follow-up.
+- Shared Maven cache, Windows execution and local smoke tests establish the evidence below. Hosted GitHub Actions passed on Ubuntu and Windows. A Linux or macOS desktop run is still open.
 - Shibli should explain the witness proof, suffix restriction and measured time/effort tradeoff. Tasin should independently review the witness and checkout evidence and verify the public report link when authorized. Hamim should confirm desktop accessibility on another OS and record the exact 60-second demo after the evidence is frozen.
 - Each member should record their own actual work and assistance. The existing academic PDF, DOCX and PPTX remain drafts. Publication, final academic formatting and the timed spoken rehearsal are separate human gates.
