@@ -1,13 +1,13 @@
 # Member tasks
 
-Each task has an assigned owner. Technical verification and evidence are tracked separately from a member’s personal implementation, review or sign-off. Link genuine contribution evidence when available and record any required assistance disclosure.
+Each task has an owner. The status column shows whether the technical work is done and whether the owner has reviewed and signed it off. Owners link their own commits or notes and record any assistance in [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).
 
 | Task | Owner | Area | Status |
 |---|---|---|---|
 | [S1](S1-disjoint-support-bound.md) | Shibli Rahman Moon | Disjoint-support lower bound | Integrated and verified. Personal sign-off pending. |
 | V1 | Tazrian Islam Tasin | Second defect variant and fault table | Deferred by the feature freeze |
-| V2 | Tazrian Islam Tasin | Witness validation, residual-state tests and review of S1 | Independent technical evidence recorded. Personal review pending. |
-| V3 | Tazrian Islam Tasin | Reproducibility audit on JDK 21 and 25 | Local technical evidence recorded. Member review and hosted CI pending. |
+| V2 | Tazrian Islam Tasin | Witness validation, residual-state tests and review of S1 | Tests and witness checks done. Tasin's review pending. |
+| V3 | Tazrian Islam Tasin | Reproducibility check on JDK 21 and 25 | Local runs and hosted CI pass. Tasin's review pending. |
 | A1 | Mohammad Hamim | Measured-matrix CSV export in the Testing Lab | Implemented. The export and reload integration test passed on both JDKs. |
 | A2 | Mohammad Hamim | Keyboard-only and display-scaling review | Swing actions and forced Windows scaling verified. Manual native and cross-OS pass pending. |
 | A3 | Mohammad Hamim | Demo preparation and 60-second video | Pending team recording and rehearsal. |
@@ -22,7 +22,7 @@ These criteria cover the technical checks and handover to each member. See the r
 
 **Shibli Rahman Moon (S1)**
 
-- Verify the supplied S1 implementation, with no `@Disabled` left in `DisjointSupportBoundTest`. Shibli records his own contribution and assistance.
+- Verify the S1 implementation, with no `@Disabled` left in `DisjointSupportBoundTest`. Shibli records their own contribution and assistance.
 - All six acceptance tests pass. Independent regression coverage includes repeat determinism and unchanged input masks.
 - `./mvnw verify` passes.
 - `testtrim bounds` output (nodes, pruned branches, median times) recorded in `docs/TESTING.md`, with the JDK version.
@@ -65,7 +65,7 @@ Done when `TestingLabIT` has a test for the new variant, `./mvnw verify` passes,
 4. Pick three witnesses from the demo and the 4 × 4 shape. Check each one by hand with `BoundWitnessValidator`.
 5. Write the findings, including any problem, in the S1 pull request.
 
-## V3: reproducibility audit
+## V3: reproducibility check
 
 1. Copy the repository to a new folder and run `./mvnw verify` on JDK 21 and on JDK 25.
 2. Run `testtrim lab checkout --csv a.csv` twice and compare the two CSV files byte for byte.

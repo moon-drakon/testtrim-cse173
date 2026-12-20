@@ -42,7 +42,7 @@ Add a row only for work the named member did. Link evidence such as a commit or 
 
 ## Assisted technical work
 
-Large parts of the code, tests and documentation in this repository were written with AI coding assistance, directed by the team. Shibli Rahman Moon typed steps 1 and 2 of `DisjointSupportBound.compute` in a guided session. The S1 implementation supplied for this release, including those steps, was completed with ChatGPT coding assistance, as disclosed in the release brief. The release audit enabled the tests, independently checked witnesses and exact results, and added assisted verification and product fixes. These records establish the code and results in the workspace. Each member should document their own specific implementation, review or testing and any required disclosure before submission.
+We used AI coding assistants for large parts of the code, tests and documentation, and directed the work ourselves. Shibli Rahman Moon wrote steps 1 and 2 of `DisjointSupportBound.compute` (S1) by hand with step-by-step guidance; the rest of S1 was finished with ChatGPT. An AI-assisted review then enabled the S1 tests, checked witnesses and exact results, and fixed several product issues. Each member adds their own work, review and testing to the table above.
 
 The demonstration video was assembled with AI assistance in Remotion from footage of a real application run and the verified results. Its narration is synthetic: the Kokoro-82M text-to-speech model (Apache 2.0) with its built-in `am_michael` voice. It does not imitate any real person. A team member can replace it with a recorded voice if the instructor requires one.
 

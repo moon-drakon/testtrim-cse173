@@ -2,13 +2,8 @@
 package testtrim.algorithms;
 
 /**
- * Disjoint-support packing bound.
- * Task S1, owned by Shibli Rahman Moon.
- *
- * Requirements with pairwise disjoint supports
- * must be covered by distinct tests.
- *
- * See docs/tasks/S1-disjoint-support-bound.md.
+ * Disjoint-support packing bound. Requirements with pairwise disjoint supports
+ * must be covered by distinct tests, so the packing size is a lower bound.
  */
 public final class DisjointSupportBound implements LowerBound {
 
@@ -20,12 +15,12 @@ public final class DisjointSupportBound implements LowerBound {
     @Override
     public Bound compute(long[] masks, int from, long target) {
 
-        // Step 1: Handle empty target.
+        // Nothing to cover.
         if (target == 0L) {
             return new Bound(0, 0L);
         }
 
-        // Step 2: Build requirement supports.
+        // sup(r) over masks[from..], one row per target bit.
         int[] rowBits = new int[Long.bitCount(target)];
         int[] rowSupports = new int[rowBits.length];
 
@@ -53,8 +48,7 @@ public final class DisjointSupportBound implements LowerBound {
             size++;
         }
 
-        // Step 3: Sort by support size,
-        // then by requirement index.
+        // Smallest support first, ties by bit index.
         for (int j = 1; j < size; j++) {
             int bit = rowBits[j];
             int sup = rowSupports[j];
@@ -76,7 +70,7 @@ public final class DisjointSupportBound implements LowerBound {
             rowSupports[k + 1] = sup;
         }
 
-        // Step 4: Select pairwise disjoint supports.
+        // Greedy packing of pairwise disjoint supports.
         int used = 0;
         long witness = 0L;
 

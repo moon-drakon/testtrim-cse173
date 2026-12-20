@@ -23,13 +23,13 @@ Recorded on 2026-12-20 with Microsoft OpenJDK 25.0.4 on Windows.
 
 Baseline recheck before any Phase 5 change: `.\mvnw.cmd -o clean verify` found 107 unit tests (101 passed, six S1 skips) and 19 integration passes, the same as Phase 4.
 
-Phase 5 changed only the bound harness and its tests, not S1:
+Phase 5 changed only the bound comparison and its tests, not S1:
 
 | Scope | Files |
 |---|---|
-| Bound harness: pruned totals, baseline-only totals, median pass time in ms | `algorithms/BoundComparison.java`, `cli/CommandLineApp.java` |
+| Bound comparison: pruned totals, baseline-only totals, median pass time in ms | `algorithms/BoundComparison.java`, `cli/CommandLineApp.java` |
 | Solver contract for extra bounds | `algorithms/ExtraBoundContractTest.java` (new) |
-| Harness and CLI tests | `algorithms/LowerBoundTest.java`, `cli/CommandLineAppTest.java` |
+| Comparison and CLI tests | `algorithms/LowerBoundTest.java`, `cli/CommandLineAppTest.java` |
 | Acceptance test 6 no longer passes vacuously | `algorithms/DisjointSupportBoundTest.java` |
 
 After the change, `.\mvnw.cmd -o clean verify` found 112 unit tests (106 passed, six S1 skips, zero failures or errors) and 19 integration passes. BUILD SUCCESS.
@@ -42,11 +42,11 @@ The same build reproduced the CLI evidence:
 
 Keeping all 80 baseline lines means the reduced suites keep 100% of what the full suite covers. It does not mean 100% coverage of the application: line `DeliveryCalculator.java:10` is not covered by any test.
 
-The S1 enhanced comparison was still open at this checkpoint. See [Lower-bound comparison](#lower-bound-comparison).
+The S1 comparison was not done yet at this point. See [Lower-bound comparison](#lower-bound-comparison).
 
 ## Phase 4 verification
 
-The final source snapshot passed `.\mvnw.cmd -B clean verify` on Windows with Microsoft OpenJDK 25.0.4 in 6 min 18 s. Surefire discovered 107 tests: 101 passed and the six S1 tests stayed disabled. All 19 Failsafe tests passed, including both real Swing workflows, with zero integration failures, errors or skips. The final workspace build on Temurin 21.0.12 also discovered 107 unit tests and recorded 101 passes and six skips. Its earlier Phase 4 clean run passed the same 19 integration tests, before the last two validation regressions were added.
+The final source snapshot passed `.\mvnw.cmd -B clean verify` on Windows with Microsoft OpenJDK 25.0.4 in 6 min 18 s. Surefire discovered 107 tests: 101 passed and the six S1 tests stayed disabled. All 19 Failsafe tests passed, including both real Swing workflows, with zero integration failures, errors or skips. The final local build on Temurin 21.0.12 also discovered 107 unit tests and recorded 101 passes and six skips. Its earlier Phase 4 clean run passed the same 19 integration tests, before the last two validation regressions were added.
 
 The six-shape CLI study reproduced 2,203,648 matrices and the recorded counts below. The three BFS comparison shapes still contribute 102,400 matrix checks. The Windows Git Bash wrapper command and both CI smoke commands were checked locally. The hosted GitHub Actions matrix (Ubuntu and Windows, JDK 21 and 25) passed 115 unit and 19 integration tests in each job ([run](https://github.com/moon-drakon/testtrim-cse173/actions/runs/50601722343)).
 
@@ -69,7 +69,7 @@ Each JUnit launch writes to a fresh attempt directory. The run checks the exact 
 
 Both healthy original suites had 16 passes and one intentionally disabled test. Each selected suite kept 10 of the 16 passing tests, a 37.5% reduction. Independent enumeration of both exported matrices found the same unique minimum: `T02, T03, T04, T05, T06, T07, T08, T11, T14, T15`. The integration test also checks all 65,536 subsets of the 16 passing tests against the original line relation and its compressed representation.
 
-The supplied Linux/JDK 21 result had 33 blocks. That count was reproduced on Windows without changing the checkout sources. Across the two local runs, the only difference in the per-line support sets was `DeliveryCalculator.java:14`. Temurin 21 attributed it to two additional methods, `CheckoutTest.fullCheckoutWithBulkCouponAndFreeDelivery` (T07) and `DeliveryCalculatorTest.deliveryIsFreeFromExactlyTwoThousandTaka` (T10). The only differing application class file was `DeliveryCalculator.class`. The compiled instructions agreed and `javap -l` showed a JDK 25 line-table entry assigning bytecode offset 67 to line 12 in the switch expression. A controlled replay kept the runtime on JDK 21 and ran T07 and T10 against each set of compiled application classes. The line was covered with the JDK 21 class and uncovered with the JDK 25 class. This isolates the observed attribution difference to the compiled input. Compare matrices only within a recorded toolchain, and record the application class fingerprint with coverage evidence.
+An earlier Linux/JDK 21 run had 33 blocks. That count was reproduced on Windows without changing the checkout sources. Across the two local runs, the only difference in the per-line support sets was `DeliveryCalculator.java:14`. Temurin 21 attributed it to two additional methods, `CheckoutTest.fullCheckoutWithBulkCouponAndFreeDelivery` (T07) and `DeliveryCalculatorTest.deliveryIsFreeFromExactlyTwoThousandTaka` (T10). The only differing application class file was `DeliveryCalculator.class`. The compiled instructions agreed and `javap -l` showed a JDK 25 line-table entry assigning bytecode offset 67 to line 12 in the switch expression. A controlled replay kept the runtime on JDK 21 and ran T07 and T10 against each set of compiled application classes. The line was covered with the JDK 21 class and uncovered with the JDK 25 class. This isolates the observed attribution difference to the compiled input. Compare matrices only within a recorded toolchain, and record the application class fingerprint with coverage evidence.
 
 ### Phase 4 change map
 
@@ -118,7 +118,7 @@ The first build of this project had 79 unit tests. All 79 still pass unchanged.
 | `ExhaustiveValidationTest` | 3 | Every Boolean matrix of three shapes against the BFS oracle |
 | `CommandLineAppTest` | 14 | `solve`, `verify`, `research`, `benchmark`, `bounds`, exit codes, error messages |
 | `GuiIntegrationTest` | 15 | Page refresh, cell edits, rejected edits, renames, limits, mouse clicks, unsaved flag, declared and measured mode, lab pages build headless |
-| `LowerBoundTest` | 7 | Counting bound equals the solver formula, max of bounds, an extra valid bound keeps the subset and never adds nodes, unavailable bound, harness timing and pruned totals, witness validator |
+| `LowerBoundTest` | 7 | Counting bound equals the solver formula, max of bounds, an extra valid bound keeps the subset and never adds nodes, unavailable bound, comparison timing and pruned totals, witness validator |
 | `ExtraBoundContractTest` | 2 | The solver asks an extra bound only about coverable residual targets; a zero bound changes no subset, node or pruned count |
 | `DisjointSupportBoundTest` | 8 | Six S1 acceptance tests, every 3 × 4 residual state against an independent oracle (96,663 states), stable witness order |
 | `MeasuredMatrixTest` | 7 | Block merging, block minimum equals line minimum, inconsistent union, more than 18 tests, JUnit XML parsing |
@@ -277,7 +277,7 @@ Command: `java -jar target/testtrim.jar bounds [runs]` (default 5 runs).
 
 It solves every instance with the baseline PRUNED search and with the same search plus max(counting, disjoint-support). It reports search nodes, pruned branches, whether the subset is the same, and the median wall time of one pass over all instances after one warm-up pass. Passes alternate their order. All times are in milliseconds.
 
-At the pre-S1 checkpoint, only the baseline was available. The baseline was recorded on 2026-12-20 with Microsoft OpenJDK 25.0.4:
+Before S1 was finished, only the baseline existed. The baseline was recorded on 2026-12-20 with Microsoft OpenJDK 25.0.4:
 
 | Instances | Count | Nodes | Pruned branches | Median pass time |
 |---|---:|---:|---:|---:|
@@ -288,7 +288,7 @@ At the pre-S1 checkpoint, only the baseline was available. The baseline was reco
 
 Checks that already hold without S1:
 
-- `LowerBoundTest` runs the harness with a brute-force bound. On every feasible 3 × 4 and 4 × 3 matrix and the small samples, it returns the same subset and never more nodes.
+- `LowerBoundTest` runs the comparison with a brute-force bound. On every feasible 3 × 4 and 4 × 3 matrix and the small samples, it returns the same subset and never more nodes.
 - `ExtraBoundContractTest` records every call the solver makes to an extra bound, over all 4,096 3 × 4 matrices (feasible and infeasible) and the samples. Every call has a target that `masks[from..]` can cover, so the bound never sees an infeasible branch. A bound that always returns 0 leaves the subset, nodes and pruned counts unchanged.
 - Acceptance test 6 now fails unless the comparison is available and covers all 50,625 matrices and every sample. Before this change it passed vacuously against the stub.
 

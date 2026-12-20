@@ -1,10 +1,10 @@
-# TestTrim technical release verification
+# TestTrim release verification
 
 North South University · CSE173 Discrete Mathematics · Section 04 · Group 02
 
-## Release verdict
+## Summary
 
-The technical release candidate passed the local verification gates on 2026-12-20. Hosted CI passed on the published initial commit. Manual native dialog and cross-OS desktop checks, member sign-off and the timed rehearsal remain open.
+Version 0.1.0 passed the local build and test runs on 2026-12-20, and hosted CI passed on the published commit. Still open: a manual check of native file dialogs on a second OS, member sign-off and the timed rehearsal.
 
 ## Hosted CI
 
@@ -21,7 +21,7 @@ Every job reported zero failures, errors and skips.
 
 ## Clean verification
 
-Both fresh source copies used Maven Wrapper 3.3.4 with Maven 3.9.11, a cached dependency set and `.\mvnw.cmd -B -o clean verify` on Windows 11 Pro x64. The build JVM and child JVMs inherited `-XX:ActiveProcessorCount=2 -Xmx384m` to limit resource contention. Build times reflect concurrent local verification and are separate from the solver benchmarks.
+We built two fresh copies of the source with Maven Wrapper 3.3.4 (Maven 3.9.11) and `.\mvnw.cmd -B -o clean verify` on Windows 11 Pro x64. All JVMs ran with `-XX:ActiveProcessorCount=2 -Xmx384m`. Both builds ran at the same time, so the build times are longer than a normal run and say nothing about solver speed.
 
 | Toolchain | Unit passes | Integration passes | Failures / errors / skips | Maven result |
 |---|---:|---:|---|---|
@@ -30,11 +30,11 @@ Both fresh source copies used Maven Wrapper 3.3.4 with Maven 3.9.11, a cached de
 
 All six original S1 acceptance tests ran and passed on both JDKs. The integration counts include the healthy checkout, the blocked defective checkout, identity and stale-evidence checks, child-process cancellation, and the Swing checkout and CSV-export workflow. Both local CLI smoke commands exited zero on both packaged builds. Hosted CI on Ubuntu and Windows with Java 21 and 25 gave the same counts.
 
-## Submission audit recheck
+## Final recheck
 
-On 2026-12-20, the submitted Java sources, example sources, sample data and Maven build file matched the two retained clean-build source snapshots. The original Surefire and Failsafe XML confirmed the counts above. The packaged Java 25 research and bounds commands reproduced the exhaustive tallies and the S1 work counters. In this audit run the Java 25 4 × 4 median rose from 67.642 to 104.215 ms. The report and slides retain the original recorded benchmark medians. The packaged Java 21 checkout reruns again retained all 80 baseline lines. The boundary-defect baseline again stopped optimization with exit 4.
+On 2026-12-20 we compared the final sources, examples, sample data and `pom.xml` with the two clean-build copies, and they matched. The Surefire and Failsafe XML reports confirm the counts above. The packaged Java 25 build reproduced the exhaustive tallies and the S1 node counts. In that rerun the Java 25 4 × 4 median went from 67.642 to 104.215 ms; the report and slides keep the medians from the benchmark run below. The Java 21 checkout reruns again kept all 80 baseline lines, and the defective baseline again stopped with exit code 4.
 
-The report was checked in Word and as an eight-page PDF. All nine slides were rendered in PowerPoint and their notes checked against the speaker scripts. The academic files describe TestTrim 0.1.0. See the [submission checklist](../deliverables/SUBMISSION-CHECKLIST.md) for recording, rehearsal and publication gates.
+We checked the report in Word and as an eight-page PDF, rendered all nine slides in PowerPoint and compared the notes with the speaker scripts. The [submission checklist](../deliverables/SUBMISSION-CHECKLIST.md) tracks the recording, rehearsal and publication steps.
 
 ## Reproduce
 
@@ -57,13 +57,13 @@ On Linux or macOS, use `sh ./mvnw -B clean verify` for the build. Use `-o` only 
 ## Completed scope
 
 - Declared CSV workflow with editable relations, exact and greedy explanations, witnesses and infeasibility labels.
-- Measured checkout workflow with isolated JUnit processes, fresh JaCoCo evidence, line/block mapping and separate reduced reruns. The GUI exports the measured block relation as a reloadable CSV. Its provenance and test/line mapping remain in the Testing Lab and CLI evidence.
-- Counting and disjoint-support comparison, with a deterministic requirement witness. The standard Exact solver uses counting pruning. The Research Lab and bounds command exercise the enhanced configuration.
+- Measured checkout workflow: one JUnit process per test, fresh JaCoCo data for every run, line-to-block mapping and separate reruns of the reduced suites. The GUI exports the measured block matrix as a CSV that loads again. The test and line mapping behind it stays visible in the Testing Lab and the CLI output.
+- Counting and disjoint-support bound comparison, with a deterministic requirement witness. The default exact solver uses counting pruning; the Research Lab and the `bounds` command run the version with both bounds.
 - Keyboard operations for navigation, buttons, test chips, segmented controls and the editable matrix. The desktop window fits the work area and the contents scroll on smaller logical displays. Research cancellation checks the interrupt during enumeration and comparison.
 
 ## S1 and exhaustive research
 
-The six S1 acceptance tests run normally. Two more S1 tests cover the 96,663 feasible suffix/target states of all 4,096 labeled 3 × 4 matrices, repeated-call determinism, unchanged masks and the high requirement bits. All 50,625 feasible 4 × 4 matrices were checked against the separate set-based BFS optimum for S1 witness admissibility. Exact selection was independently compared before and after adding S1. The earlier three BFS sweep shapes still accounted for 102,400 matrix comparisons.
+The six S1 acceptance tests run normally. Two more S1 tests cover the 96,663 feasible suffix/target states of all 4,096 labeled 3 × 4 matrices, repeated-call determinism, unchanged masks and the high requirement bits. All 50,625 feasible 4 × 4 matrices were checked against the separate set-based BFS optimum for S1 witness admissibility. Exact results were compared before and after adding S1. The three BFS sweep shapes still give 102,400 matrix comparisons.
 
 The comparison used seven timed passes after one warm-up per solver, alternating the order. Times are median milliseconds per full pass on one Windows machine with an Intel Core i3-7130U and 8 GB RAM. Benchmark JVM options were `-XX:ActiveProcessorCount=2 -Xmx384m`.
 
@@ -74,7 +74,7 @@ The comparison used seven timed passes after one warm-up per solver, alternating
 | Feasible 4 × 3 | 2,401 | 6,565 → 5,701 | 2,052 → 1,488 | 6.071 → 21.803 | 7.091 → 16.087 |
 | Feasible 4 × 4 | 50,625 | 182,778 → 144,018 | 82,387 → 54,679 | 47.739 → 71.933 | 71.150 → 108.285 |
 
-All 56,408 instances in the comparison returned the same exact subset. The infeasible sample uses the coverable subset for its search-effort comparison. No instance visited more nodes. A skipped level never contributes a pruned-branch count. Each enhanced pass was slower at the observed medians, despite visiting fewer nodes. The paired bounds command separates this tradeoff from the default counting-based solver.
+All 56,408 instances in the comparison returned the same exact subset. The infeasible sample uses the coverable subset for its search-effort comparison. No instance visited more nodes. A skipped level never contributes a pruned-branch count. Every pass with S1 was slower at the median, even though it visited fewer nodes. The `bounds` command shows this trade-off; the default solver keeps counting pruning.
 
 | Requirements × tests | Boolean matrices | Feasible matrices | Greedy uses more tests |
 |---|---:|---:|---:|
@@ -98,17 +98,17 @@ This is 37.5% fewer passing tests, 100% retention of the baseline line set, and 
 
 The full suite detected the free-delivery boundary defect. Both reduced suites missed it. Treating the defective variant as the original gives 15 passes, one intentionally disabled test and one failure at the threshold. The CLI returns 4 and does not optimize it.
 
-## Swing and release review
+## Swing checks
 
-The Windows probe used a real Swing window at forced JVM scales 1.0, 1.5 and 2.0, giving logical work areas of 1366 × 768, 911 × 512 and 683 × 384 pixels. At each scale, the window fit the work area, all eight Ctrl shortcut bindings opened the correct page, and the matrix Space action edited its focused cell. The measured export control could scroll fully into view at all three sizes. Verification exercised the Swing actions directly. Raw keyboard injection and automated native file dialog completion were inconclusive, so a manual pass on Windows and another OS remains.
+We opened a real Swing window at forced JVM scales 1.0, 1.5 and 2.0, giving logical work areas of 1366 × 768, 911 × 512 and 683 × 384 pixels. At each scale, the window fit the work area, all eight Ctrl shortcut bindings opened the correct page, and the matrix Space action edited its focused cell. The measured export control could scroll fully into view at all three sizes. These checks called the Swing actions directly. Simulated key presses and native file dialogs could not be tested automatically, so a manual pass on Windows and another OS is still needed.
 
-The integration workflow exercised the Testing Lab export button, wrote the measured model through `CsvWriter`, and reloaded identical test IDs, block IDs and incidence sets with `CsvLoader`. Two CLI collections compiled with Temurin 21.0.12 produced byte-identical CSVs. Same-toolchain repetition also passed as an integration test on both JDKs.
+The integration test presses the Testing Lab export button, wrote the measured model through `CsvWriter`, and reloaded identical test IDs, block IDs and incidence sets with `CsvLoader`. Two CLI collections compiled with Temurin 21.0.12 produced byte-identical CSVs. Same-toolchain repetition also passed as an integration test on both JDKs.
 
-The repository keeps the MIT licence and phase history. Generated builds, JaCoCo execution data, JVM diagnostics and personal working files are excluded from the release file list. A text and academic-file metadata scan found no common credential patterns or hard-coded user home paths. The intentionally supplied team identifiers are retained. The public repository starts from one initial commit. No earlier history was created.
+The repository uses the MIT licence. Build output, JaCoCo data, JVM logs and personal notes are not committed. We scanned the text files and the document metadata for credentials and local paths and found none. Team names and student IDs appear on purpose. The public history starts with one initial commit.
 
-### Actual application captures
+### Screenshots
 
-The 15 refreshed screenshots use the packaged Windows application with a real JUnit/JaCoCo checkout run and a completed research study.
+The 15 screenshots come from the packaged Windows application with a real JUnit/JaCoCo checkout run and a completed research study.
 
 - [Declared coverage dashboard](screenshots/01-dashboard.png)
 - [Reduction and measured matrix export](screenshots/10-testing-lab-reduction.png)
@@ -116,10 +116,10 @@ The 15 refreshed screenshots use the packaged Windows application with a real JU
 - [Controlled defect comparison](screenshots/13-testing-lab-fault-check.png)
 - [Exhaustive research and lower bounds](screenshots/14-research-lab.png)
 
-## Limits and human sign-off
+## Limits and open items
 
 - Coverage retention is a comparison of measured source-line identities on the same checkout build. The full application can still have uncovered code. Equal line sets give no guarantee of branch coverage, assertions or fault detection.
 - Up to 18 test rows and 60 requirements or measured blocks. The exact search remains exponential. Only the bundled checkout and its boundary-defect variant are supported in the Testing Lab.
-- Shared Maven cache, Windows execution and local smoke tests establish the evidence below. Hosted GitHub Actions passed on Ubuntu and Windows. A Linux or macOS desktop run is still open.
-- Shibli should explain the witness proof, suffix restriction and measured time/effort tradeoff. Tasin should independently review the witness and checkout evidence and verify the public report link when authorized. Hamim should confirm desktop accessibility on another OS and record the exact 60-second demo after the evidence is frozen.
-- Each member should record their own actual work and assistance. The existing academic PDF, DOCX and PPTX remain drafts. Publication, final academic formatting and the timed spoken rehearsal are separate human gates.
+- Local runs were on Windows. Hosted CI passed on Ubuntu and Windows. The desktop app has not been tried on Linux or macOS.
+- Shibli explains the witness proof, the suffix restriction and the time versus node trade-off. Tasin reviews the witness and checkout results and checks the public report link. Hamim checks the desktop app on another OS.
+- Each member records their own work and any assistance in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).

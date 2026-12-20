@@ -1,6 +1,6 @@
 # Task S1: disjoint-support lower bound
 
-Owner: Shibli Rahman Moon. The supplied ChatGPT-assisted implementation is integrated and passed final local release verification on both JDKs. Personal attribution, explanation and review remain member responsibilities.
+Owner: Shibli Rahman Moon. Shibli wrote steps 1 and 2; the rest was finished with ChatGPT assistance (see [CONTRIBUTIONS.md](../CONTRIBUTIONS.md)). The implementation passes all S1 tests on Java 21 and 25.
 
 ## Goal
 

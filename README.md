@@ -266,7 +266,7 @@ Every greedy loss in these shapes involved a tie for the largest gain, and the w
 
 ## Development roadmap
 
-Dates below reflect recorded local milestones and verification runs. Publication and team sign-off are tracked separately.
+Dates are when each item was finished and checked locally.
 
 ### Milestone 1: Setup and Mathematical Foundation
 
@@ -276,11 +276,11 @@ Dates below reflect recorded local milestones and verification runs. Publication
 - [x] GitHub Actions workflow for Ubuntu and Windows, JDK 21 and 25 (2026-12-20)
 - [x] Hosted CI: four jobs, 115 unit and 19 integration tests each (2026-12-20)
 
-### Milestone 2: Algorithm Research and Independent Audit
+### Milestone 2: Algorithm Research and Review
 
 - [x] Greedy and exact solvers, plain and pruned search, set-based verifier, BFS oracle (2026-12-20)
 - [x] Exhaustive study over six shapes, 2,203,648 matrices (2026-12-20)
-- [x] Independent audit of the first build: 79 tests passing on JDK 21 and 25 (2026-12-20)
+- [x] Independent review of the first build: 79 tests passing on JDK 21 and 25 (2026-12-20)
 
 ### Milestone 3: Real Testing Integration and Product Development
 
@@ -293,7 +293,7 @@ Dates below reflect recorded local milestones and verification runs. Publication
 ### Milestone 4: Technical Hardening and Mathematical Enhancement
 
 - [x] Hardening for infeasible output, CSV round trips, research limits and measured reruns (2026-12-20)
-- [x] Lower-bound interface, solver contract test and comparison harness (2026-12-20)
+- [x] Lower-bound interface, solver contract test and bound comparison runner (2026-12-20)
 - [x] Disjoint-support lower bound with all six S1 acceptance tests enabled and passing (task S1, 2026-12-20)
 - [x] Nodes, pruned branches and paired medians compared on JDK 21 and 25 (2026-12-20)
 - [x] Swing actions and forced 100%, 150% and 200% scaling checked on Windows (task A2, 2026-12-20)
@@ -303,7 +303,7 @@ Dates below reflect recorded local milestones and verification runs. Publication
 
 ### Milestone 5: Final Academic Delivery and Publication
 
-- [x] Eight-page report (DOCX and PDF) and nine-slide presentation audited against the local release evidence (2026-12-20)
+- [x] Eight-page report (DOCX and PDF) and nine-slide presentation, checked against the local test results (2026-12-20)
 - [x] Speaker scripts, demo voice-over and recording checklist written (2026-12-20)
 - [ ] Team review of the report and slides
 - [ ] Contribution record completed by each member
@@ -321,7 +321,7 @@ Deferred by the feature freeze: PIT mutation testing, external Java projects, we
 | Tazrian Islam Tasin | 2412569042 | Research, Testing and Verification Lead |
 | Mohammad Hamim | 2422371642 | Application and System Integration Lead |
 
-Roles are assigned responsibilities. Personal work and the disclosure of AI coding assistance are recorded separately in [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Task briefs and completion criteria are in [docs/tasks](docs/tasks/README.md).
+The roles show who leads each area. Each member's own work and our use of AI coding assistance are recorded in [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Task briefs and completion criteria are in [docs/tasks](docs/tasks/README.md).
 
 ## Limitations
 
