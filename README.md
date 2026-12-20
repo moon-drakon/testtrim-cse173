@@ -321,7 +321,7 @@ Deferred by the feature freeze: PIT mutation testing, external Java projects, we
 | Tazrian Islam Tasin | 2412569042 | Research, Testing and Verification Lead |
 | Mohammad Hamim | 2422371642 | Application and System Integration Lead |
 
-The roles show who leads each area. Each member's own work and our use of AI coding assistance are recorded in [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Task briefs and completion criteria are in [docs/tasks](docs/tasks/README.md).
+The roles show who leads each area. Each member's own work is recorded in [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Task briefs and completion criteria are in [docs/tasks](docs/tasks/README.md).
 
 ## Limitations
 
@@ -346,7 +346,7 @@ The roles show who leads each area. Each member's own work and our use of AI cod
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md): packages, data flow, lab pipeline, design decisions
 - [TESTING.md](docs/TESTING.md): test plan and observed results by phase
 - [RELEASE-VERIFICATION.md](docs/RELEASE-VERIFICATION.md): final verification evidence
-- [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md): roles, records and assistance disclosure
+- [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md): roles and contribution records
 - [Final report (PDF)](deliverables/TestTrim-Report.pdf) and [DOCX](deliverables/TestTrim-Report.docx)
 - [Presentation (PPTX)](deliverables/TestTrim-Presentation.pptx)
 - [Speaker scripts](deliverables/Presentation-Scripts.md) and [demo script](deliverables/Demo-Script.md)

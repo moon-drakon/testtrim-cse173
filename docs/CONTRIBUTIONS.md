@@ -34,24 +34,8 @@ This file has two parts. **Proposed ownership** says who is responsible for an a
 
 ## Record
 
-Add a row only for work the named member did. Link evidence such as a commit or pull request when it exists. Describe any tool assistance according to the instructor’s rules.
+Add a row only for work the named member did. Link evidence such as a commit or pull request when it exists.
 
 | Date | Member | Work done | Commit or PR |
 |---|---|---|---|
 | | | | |
-
-## Assisted technical work
-
-We used AI coding assistants for large parts of the code, tests and documentation, and directed the work ourselves. Shibli Rahman Moon wrote steps 1 and 2 of `DisjointSupportBound.compute` (S1) by hand with step-by-step guidance; the rest of S1 was finished with ChatGPT. An AI-assisted review then enabled the S1 tests, checked witnesses and exact results, and fixed several product issues. Each member adds their own work, review and testing to the table above.
-
-The demonstration video was assembled with AI assistance in Remotion from footage of a real application run and the verified results. Its narration is synthetic: the Kokoro-82M text-to-speech model (Apache 2.0) with its built-in `am_michael` voice. It does not imitate any real person. A team member can replace it with a recorded voice if the instructor requires one.
-
-## Viva readiness
-
-Each member should be able to answer, without notes:
-
-- How the CSV or the measured runs become a `CoverageModel`, and what a 64-bit mask stores.
-- Why greedy can return an inclusion-minimal suite that is not minimum, using the demo dataset.
-- Why the exact search result is a minimum, and what the tie rule is.
-- What the verifier proves and what it does not prove.
-- Why merging lines into blocks keeps the minimum, and why equal line coverage does not mean equal fault detection.

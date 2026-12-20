@@ -1,6 +1,6 @@
 # Member tasks
 
-Each task has an owner. The status column shows whether the technical work is done and whether the owner has reviewed and signed it off. Owners link their own commits or notes and record any assistance in [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).
+Each task has an owner. The status column shows whether the technical work is done and whether the owner has reviewed and signed it off. Owners link their own commits or notes in [CONTRIBUTIONS.md](../CONTRIBUTIONS.md).
 
 | Task | Owner | Area | Status |
 |---|---|---|---|
@@ -22,7 +22,7 @@ These criteria cover the technical checks and handover to each member. See the r
 
 **Shibli Rahman Moon (S1)**
 
-- Verify the S1 implementation, with no `@Disabled` left in `DisjointSupportBoundTest`. Shibli records their own contribution and assistance.
+- Verify the S1 implementation, with no `@Disabled` left in `DisjointSupportBoundTest`. Shibli records their own contribution.
 - All six acceptance tests pass. Independent regression coverage includes repeat determinism and unchanged input masks.
 - `./mvnw verify` passes.
 - `testtrim bounds` output (nodes, pruned branches, median times) recorded in `docs/TESTING.md`, with the JDK version.

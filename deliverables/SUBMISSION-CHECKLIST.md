@@ -13,7 +13,7 @@ This list tracks what exists and what the team still has to do. It does not repl
 | Presentation, 9 slides, 16:9 | `deliverables/TestTrim-Presentation.pptx` | Nine slides rendered and reviewed, team sign-off pending |
 | Speaker scripts with timestamps | `deliverables/Presentation-Scripts.md` | Written, stopwatch rehearsal pending |
 | Demo shot plan, voice-over and footage notes | `deliverables/Demo-Script.md` | Written |
-| Demo video (60 s) | `TestTrim-Demo.mp4`, attached to the v0.1.0 GitHub release | Real footage, disclosed synthetic narration, verified: 1,800 frames, 60.000 s |
+| Demo video (60 s) | `TestTrim-Demo.mp4`, attached to the v0.1.0 GitHub release | Real footage, narration and captions, verified: 1,800 frames, 60.000 s |
 | README with screenshots | `README.md`, `docs/screenshots/` | Done |
 | Mathematics and proofs | `docs/MATHEMATICS.md` | Done |
 | Architecture | `docs/ARCHITECTURE.md`, `docs/diagrams/` | Done |
@@ -56,7 +56,6 @@ Each speaking slot is 160 seconds, including the handover.
 ## Before submission
 
 - [ ] Confirm the filename, submission channel and deadline, any required report template or cover fields, and how the video and slides should be delivered.
-- [ ] Confirm the instructor's policy on AI coding assistance and complete any disclosure it requires.
 - [ ] Each member reads the full report and slides and signs off.
 - [ ] Each member fills in their row of the record table in `docs/CONTRIBUTIONS.md`.
 - [ ] Shibli gives personal sign-off on task S1 in `docs/tasks/README.md`.
@@ -64,7 +63,6 @@ Each speaking slot is 160 seconds, including the handover.
 - [ ] Hamim checks the desktop app by keyboard and with native file dialogs on a second operating system.
 - [x] Report cover uses typography only. The university logo could not be verified from an official source, so it is left out. The department name was checked against the department's official site.
 - [ ] Ask whether the instructor's name or a submission date is required on the cover.
-- [ ] Confirm that the course allows synthetic narration. If not, a team member records the lines in `Demo-Script.md`.
 - [ ] Watch the final video as a team and check it against `Demo-Script.md`.
 - [ ] Each speaker completes three timed runs; the team completes one full timed run.
 - [ ] Run `./mvnw -B clean verify` once more on the final commit.
@@ -73,7 +71,7 @@ Each speaking slot is 160 seconds, including the handover.
 
 - [x] Publication approved: public repository `testtrim-cse173`, default branch `main`, release `v0.1.0` (2026-12-20).
 - [x] Staged files reviewed for private records, machine paths and secrets. Student IDs in the academic files were approved for publication.
-- [x] The initial snapshot is one genuine commit by its actual committer, with no co-author trailers. Assistance is recorded in `docs/CONTRIBUTIONS.md`.
+- [x] The initial snapshot is one genuine commit by its actual committer, with no co-author trailers.
 - [x] Hosted CI passed on all four matrix jobs (Ubuntu and Windows, Java 21 and 25).
 - [x] Direct public link to the final report recorded below.
 

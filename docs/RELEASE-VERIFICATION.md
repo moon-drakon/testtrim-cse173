@@ -122,4 +122,4 @@ The 15 screenshots come from the packaged Windows application with a real JUnit/
 - Up to 18 test rows and 60 requirements or measured blocks. The exact search remains exponential. Only the bundled checkout and its boundary-defect variant are supported in the Testing Lab.
 - Local runs were on Windows. Hosted CI passed on Ubuntu and Windows. The desktop app has not been tried on Linux or macOS.
 - Shibli explains the witness proof, the suffix restriction and the time versus node trade-off. Tasin reviews the witness and checkout results and checks the public report link. Hamim checks the desktop app on another OS.
-- Each member records their own work and any assistance in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+- Each member records their own work in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).

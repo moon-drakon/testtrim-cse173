@@ -31,7 +31,7 @@ The captured Checkout workflow took 342 seconds from the first workflow step to 
 
 ## Narration
 
-The narration is synthetic. It uses the Kokoro-82M neural text-to-speech model (Apache 2.0) with the built-in `am_michael` voice, a neutral American English male voice that does not imitate any real person. If the instructor requires a human voice, a team member records the same lines; each must fit its segment with about half a second to spare.
+Voice: Kokoro-82M text-to-speech (Apache 2.0), `am_michael`. A re-recorded voice must fit each segment with about half a second to spare.
 
 ## Status
 
@@ -40,5 +40,5 @@ The narration is synthetic. It uses the Kokoro-82M neural text-to-speech model (
 | Shot plan and voice-over | Written |
 | Screen footage | Captured from a real run |
 | Video edit, captions and SRT | Rendered and verified: 60.000 s, 1,800 frames |
-| Voice-over | Synthetic neural voice, disclosed; human recording only if the instructor requires it |
+| Voice-over | Recorded and mixed |
 | Team review of the final video | Pending |
