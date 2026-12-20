@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        java: ['21', '25']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - name: Clean verification (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: sh ./mvnw -B clean verify
+      - name: Clean verification (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: .\mvnw.cmd -B clean verify
+      - name: Smoke test the CLI
+        shell: bash
+        run: |
+          java -jar target/testtrim.jar solve greedy-counterexample
+          java -jar target/testtrim.jar verify greedy-counterexample T3,T4

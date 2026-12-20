@@ -1,0 +1,13 @@
+src/main/java/shop/Cart.java
+src/main/java/shop/Checkout.java
+src/main/java/shop/DeliveryCalculator.java
+src/main/java/shop/DiscountPolicy.java
+src/main/java/shop/Money.java
+src/main/java/shop/Product.java
+src/main/java/shop/Receipt.java
+src/main/java/shop/Zone.java
+src/test/java/shop/CartTest.java
+src/test/java/shop/Catalog.java
+src/test/java/shop/CheckoutTest.java
+src/test/java/shop/DeliveryCalculatorTest.java
+src/test/java/shop/DiscountPolicyTest.java

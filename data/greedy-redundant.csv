@@ -1,0 +1,6 @@
+# Smallest kind of instance where greedy loses: every first choice ties.
+# Greedy picks T1, T2, T3, but T1 is redundant because T2 and T3 already cover R1..R4.
+requirements,R1,R2,R3,R4
+T1,R1,R3
+T2,R3,R4
+T3,R1,R2

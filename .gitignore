@@ -1,0 +1,23 @@
+target/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+out/
+*.class
+.DS_Store
+Thumbs.db
+local/
+
+# JVM diagnostics and raw coverage output
+*.exec
+hs_err_pid*.log
+replay_pid*.log
+
+# Local settings and Office lock files
+.env
+.env.*
+!.env.example
+~$*
