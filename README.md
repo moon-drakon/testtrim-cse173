@@ -4,13 +4,13 @@
 
 TestTrim is a Java 21 desktop and command-line tool that removes redundant tests while keeping a coverage target. It treats test-suite minimization as minimum set cover over a finite relation R ⊆ T × U. It compares Greedy Set Cover with an exact minimum, checks every answer with an independent verifier, and runs the reduced suite again on real JUnit tests measured with JaCoCo.
 
-Course project for CSE173 Discrete Mathematics, North South University, Section 04, Group 02. Version 0.1.0.
+Version 0.1.0. Started as a CSE173 Discrete Mathematics project at North South University.
 
 ## Demo video
 
-[![TestTrim demo video, 60 seconds](docs/screenshots/demo-video.jpg)](https://github.com/moon-drakon/testtrim-cse173/releases/download/v0.1.0/TestTrim-Demo.mp4)
+https://github.com/user-attachments/assets/0ef7098f-23b3-42d7-804e-3b5170189927
 
-A 60-second walkthrough built from a real application run. Click the image to play, or get [the MP4 and captions](https://github.com/moon-drakon/testtrim-cse173/releases/tag/v0.1.0) from the v0.1.0 release.
+A 55-second walkthrough built from a real application run. The full-quality MP4 and English captions are in [the v0.1.0 release](https://github.com/moon-drakon/testtrim-cse173/releases/tag/v0.1.0).
 
 ![Testing Lab reduction view](docs/screenshots/10-testing-lab-reduction.png)
 

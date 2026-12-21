@@ -1,8 +1,8 @@
 # One-minute demonstration video
 
-The video plays from 00:00 to 01:00, before the three speakers. It uses footage of the real application, captured from its window during one packaged run, plus animated graphics of the demonstration dataset. No stock footage, mock-ups or edited numbers.
+The video runs 55 seconds. It uses footage of the real application, captured from its window during one packaged run, plus animated graphics of the demonstration dataset. No stock footage, mock-ups or edited numbers.
 
-Format: 1920 × 1080, 16:9, 30 fps, 1,800 frames, H.264 video and AAC audio, burned-in English captions and a separate SRT file. No music.
+Format: 1920 × 1080, 16:9, 30 fps, 1,650 frames, H.264 video and AAC audio, burned-in English captions and a separate SRT file. No music.
 
 ## Shot plan and voice-over
 
@@ -13,7 +13,6 @@ Format: 1920 × 1080, 16:9, 30 fps, 1,800 frames, H.264 video and AAC audio, bur
 | 00:16–00:29 | Testing Lab result views, then the Reduction view with metric cards | "Sixteen tests become ten, a 37.5 percent reduction. Baseline coverage is retained: all 80 lines stay covered. Total coverage stays at 80 of 81." |
 | 00:29–00:42 | Demonstration matrix, greedy picks then exact cover; Algorithm Comparison screenshot | "Greedy versus exact. On this small example, greedy takes the biggest gain each time and keeps three tests. Exact search proves that two are enough: T3 and T4." |
 | 00:42–00:55 | `>=` changed to `>` in `DeliveryCalculator`; Fault check view | "Now we plant one boundary bug in the free-delivery rule. The full suite catches it. Both reduced suites miss it. Same line coverage, different fault detection." |
-| 00:55–01:00 | Closing title with North South University, CSE173, Section 04 and the three Group 02 members with IDs and roles | "TestTrim. By Group 02, at North South University." |
 
 ## Coverage terms on screen
 
@@ -39,6 +38,6 @@ Each narration line fits its segment with about half a second to spare.
 |---|---|
 | Shot plan and voice-over | Written |
 | Screen footage | Captured from a real run |
-| Video edit, captions and SRT | Rendered and verified: 60.000 s, 1,800 frames |
+| Video edit, captions and SRT | Rendered and verified: 55.000 s, 1,650 frames |
 | Voice-over | Recorded and mixed |
 | Team review of the final video | Pending |

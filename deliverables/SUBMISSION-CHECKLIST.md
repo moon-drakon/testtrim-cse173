@@ -13,7 +13,7 @@ This list tracks what exists and what the team still has to do. It does not repl
 | Presentation, 9 slides, 16:9 | `deliverables/TestTrim-Presentation.pptx` | Nine slides rendered and reviewed, team sign-off pending |
 | Speaker scripts with timestamps | `deliverables/Presentation-Scripts.md` | Written, stopwatch rehearsal pending |
 | Demo shot plan, voice-over and footage notes | `deliverables/Demo-Script.md` | Written |
-| Demo video (60 s) | `TestTrim-Demo.mp4`, attached to the v0.1.0 GitHub release | Real footage, narration and captions, verified: 1,800 frames, 60.000 s |
+| Demo video (55 s) | `TestTrim-Demo.mp4`, attached to the v0.1.0 GitHub release | Real footage, narration and captions, verified: 1,650 frames, 55.000 s |
 | README with screenshots | `README.md`, `docs/screenshots/` | Done |
 | Mathematics and proofs | `docs/MATHEMATICS.md` | Done |
 | Architecture | `docs/ARCHITECTURE.md`, `docs/diagrams/` | Done |
