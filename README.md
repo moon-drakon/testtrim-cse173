@@ -6,6 +6,12 @@ TestTrim is a Java 21 desktop and command-line tool that removes redundant tests
 
 Course project for CSE173 Discrete Mathematics, North South University, Section 04, Group 02. Version 0.1.0.
 
+## Demo video
+
+[![TestTrim demo video, 60 seconds](docs/screenshots/demo-video.jpg)](https://github.com/moon-drakon/testtrim-cse173/releases/download/v0.1.0/TestTrim-Demo.mp4)
+
+A 60-second walkthrough built from a real application run. Click the image to play, or get [the MP4 and captions](https://github.com/moon-drakon/testtrim-cse173/releases/tag/v0.1.0) from the v0.1.0 release.
+
 ![Testing Lab reduction view](docs/screenshots/10-testing-lab-reduction.png)
 
 ## Key results
@@ -38,7 +44,6 @@ All figures come from local runs on 2026-12-20. See [Release verification](docs/
 - [Automated testing](#automated-testing)
 - [Reproducing the research](#reproducing-the-research)
 - [Development roadmap](#development-roadmap)
-- [Team and contributions](#team-and-contributions)
 - [Limitations](#limitations)
 - [Future development](#future-development)
 - [Documentation and deliverables](#documentation-and-deliverables)
@@ -312,16 +317,6 @@ Dates are when each item was finished and checked locally.
 - [x] Public GitHub repository and v0.1.0 release (2026-12-20)
 
 Deferred by the feature freeze: PIT mutation testing, external Java projects, weighted set cover, a second defect variant (task V1).
-
-## Team and contributions
-
-| Member | ID | Role |
-|---|---|---|
-| Shibli Rahman Moon | 2534187042 | Core Algorithm and Mathematical Research Lead |
-| Tazrian Islam Tasin | 2412569042 | Research, Testing and Verification Lead |
-| Mohammad Hamim | 2422371642 | Application and System Integration Lead |
-
-The roles show who leads each area. Each member's own work is recorded in [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md). Task briefs and completion criteria are in [docs/tasks](docs/tasks/README.md).
 
 ## Limitations
 
