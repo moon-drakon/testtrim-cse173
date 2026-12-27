@@ -1,5 +1,7 @@
 # TestTrim
 
+[![CI](https://github.com/moon-drakon/testtrim-cse173/actions/workflows/ci.yml/badge.svg)](https://github.com/moon-drakon/testtrim-cse173/actions/workflows/ci.yml)
+
 **An Explainable Test-Suite Minimizer Using Set Cover**
 
 TestTrim is a Java 21 desktop and command-line tool that removes redundant tests while keeping a coverage target. It treats test-suite minimization as minimum set cover over a finite relation R ⊆ T × U. It compares Greedy Set Cover with an exact minimum, checks every answer with an independent verifier, and runs the reduced suite again on real JUnit tests measured with JaCoCo.
