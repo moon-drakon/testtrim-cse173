@@ -30,7 +30,7 @@ The captured Checkout workflow took 342 seconds from the first workflow step to 
 
 ## Narration
 
-Each narration line fits its segment with about half a second to spare.
+The narration is synthetic. It uses the Kokoro-82M neural text-to-speech model (Apache 2.0) with the built-in `am_michael` voice, a neutral American English male voice that does not imitate any real person. If the instructor requires a human voice, a team member records the same lines; each must fit its segment with about half a second to spare.
 
 ## Status
 
@@ -39,5 +39,5 @@ Each narration line fits its segment with about half a second to spare.
 | Shot plan and voice-over | Written |
 | Screen footage | Captured from a real run |
 | Video edit, captions and SRT | Rendered and verified: 55.000 s, 1,650 frames |
-| Voice-over | Recorded and mixed |
+| Voice-over | Synthetic neural voice, disclosed; human recording only if the instructor requires it |
 | Team review of the final video | Pending |

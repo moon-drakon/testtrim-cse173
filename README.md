@@ -343,7 +343,7 @@ Deferred by the feature freeze: PIT mutation testing, external Java projects, we
 - [ARCHITECTURE.md](docs/ARCHITECTURE.md): packages, data flow, lab pipeline, design decisions
 - [TESTING.md](docs/TESTING.md): test plan and observed results by phase
 - [RELEASE-VERIFICATION.md](docs/RELEASE-VERIFICATION.md): final verification evidence
-- [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md): roles and contribution records
+- [CONTRIBUTIONS.md](docs/CONTRIBUTIONS.md): roles, records and assistance disclosure
 - [Final report (PDF)](deliverables/TestTrim-Report.pdf) and [DOCX](deliverables/TestTrim-Report.docx)
 - [Presentation (PPTX)](deliverables/TestTrim-Presentation.pptx)
 - [Speaker scripts](deliverables/Presentation-Scripts.md) and [demo script](deliverables/Demo-Script.md)
